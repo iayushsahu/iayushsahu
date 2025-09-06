@@ -50,6 +50,7 @@
 ![Vercel](https://img.shields.io/badge/-Vercel-444444?style=flat&logo=vercel&logoColor=007ACC)
 ![Netlify](https://img.shields.io/badge/-Netlify-444444?style=flat&logo=netlify&logoColor=007ACC)
 ![Render](https://img.shields.io/badge/-Render-444444?style=flat&logo=render&logoColor=007ACC)
+![Docker](https://img.shields.io/badge/-Docker-444444?style=flat&logo=docker&logoColor=007ACC)
 ![VS Code](https://img.shields.io/badge/-VSCode-444444?style=flat&logo=visual-studio-code&logoColor=007ACC)
 ![IntelliJ IDEA](https://img.shields.io/badge/-IntelliJIDEA-444444?style=flat&logo=intellij-idea&logoColor=007ACC)
 ![Atom](https://img.shields.io/badge/-Atom-444444?style=flat&logo=atom&logoColor=007ACC)
