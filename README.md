@@ -55,44 +55,44 @@ Outside enterprise platforms, I build full-stack web products with **Next.js**, 
 <table>
   <tr>
     <td width="50%" valign="top">
-      <strong><a href="https://viral-products.shop/">Viral Products — Catalog &amp; Admin Portal</a></strong><br />
-      <sub>Live · Production · Full-Stack</sub>
-      <p>Low-latency product-discovery catalog serving thousands of daily shoppers, with a real-time admin dashboard for active users and geo-traffic analytics.</p>
-      <sub><code>Next.js</code> · <code>Supabase</code> · <code>Cloudflare R2</code> · <code>Upstash Redis</code></sub>
-    </td>
-    <td width="50%" valign="top">
-      <strong><a href="https://file-transformer-v3.vercel.app/">file-transformer — Shopify Order Converter</a></strong><br />
-      <sub>Live · E-Commerce Tooling</sub>
-      <p>Converts Shopify order exports into courier-partner schemas (CSV, JSON, XLSX, TSV) with address and phone validation to reduce return-to-origin rates.</p>
-      <sub><code>Next.js</code> · <code>Vercel</code> · <code>Shopify API</code> · <code>Data Pipelines</code></sub>
-    </td>
-  </tr>
-  <tr>
-    <td width="50%" valign="top">
-      <strong><a href="https://github.com/iayushsahu/poc-rag-pipeline">poc-rag-pipeline</a></strong><br />
-      <sub>Prototype · Generative AI</sub>
+      <strong><a href="https://github.com/iayushsahu/poc-rag-pipeline">1. RAG Pipeline POC</a></strong><br />
+      <sub>Prototype · Generative AI · Public</sub>
       <p>Hands-on Retrieval-Augmented Generation pipeline experiments exploring document chunking, retrieval grounding, and FastAPI serving patterns.</p>
       <sub><code>Python</code> · <code>FastAPI</code> · <code>RAG</code> · <code>LLMs</code></sub>
     </td>
     <td width="50%" valign="top">
-      <strong><a href="https://github.com/iayushsahu/trading-checklist">Trading Checklist Pro</a> &amp; <a href="https://github.com/iayushsahu/trading-tools">Trading Tools</a></strong><br />
-      <sub>Open Source · Web Utilities</sub>
-      <p>Disciplined forex workflow suite with live IST session tracking (Asian, London, New York overlaps), rule enforcement, payout calculators, and journals.</p>
-      <sub><code>JavaScript</code> · <code>HTML5</code> · <code>CSS3</code> · <code>GitHub Pages</code></sub>
+      <strong><a href="https://fxayu.vercel.app/">2. fxAyu Trade Logger</a></strong><br />
+      <sub>Live · <a href="https://github.com/iayushsahu/fxAyu_trade-logger_serverless">Serverless</a> · <a href="https://github.com/iayushsahu/fxAyu_trade-logger_client">Client</a> <em>(private)</em></sub>
+      <p>Serverless forex trade logger and web client for recording executions, tracking performance, and reviewing trading sessions.</p>
+      <sub><code>Serverless</code> · <code>Vercel</code> · <code>Client App</code> · <code>Forex</code></sub>
     </td>
   </tr>
   <tr>
     <td width="50%" valign="top">
-      <strong><a href="https://github.com/iayushsahu/JSON-Message-Extractor">JSON-Message-Extractor</a></strong><br />
-      <sub>Open Source · Developer Utility</sub>
-      <p>Lightweight browser utility for inspecting, filtering, and extracting structured message payloads from deeply nested JSON conversation logs.</p>
-      <sub><code>JavaScript</code> · <code>JSON</code> · <code>Web UI</code></sub>
+      <strong><a href="https://file-transformer-v3.vercel.app/">3. File Transformer v3</a></strong><br />
+      <sub>Live · E-Commerce Tooling · <a href="https://github.com/iayushsahu/File-Transformer-v3">Repo</a> <em>(private)</em></sub>
+      <p>Converts Shopify order exports into courier-partner schemas (CSV, JSON, XLSX, TSV) with address and phone validation to reduce return-to-origin rates.</p>
+      <sub><code>Next.js</code> · <code>Vercel</code> · <code>Shopify API</code> · <code>Data Pipelines</code></sub>
     </td>
     <td width="50%" valign="top">
-      <strong><a href="https://ayush-portfolio-code64.vercel.app/">Portfolio (Live)</a> · <a href="https://github.com/iayushsahu/ayush-portfolio-4-nov">Source</a></strong><br />
-      <sub>Live · Personal Site</sub>
-      <p>Modern portfolio built with React 18, TypeScript, Vite, and Tailwind CSS v4 showcasing enterprise case studies across banking, telecom, and HR.</p>
-      <sub><code>React</code> · <code>TypeScript</code> · <code>Vite</code> · <code>Tailwind CSS</code></sub>
+      <strong><a href="https://viral-products.shop/">4. Viral Products</a></strong><br />
+      <sub>Live · Production · <a href="https://github.com/iayushsahu/viral-products">Repo</a> <em>(private)</em></sub>
+      <p>Low-latency product-discovery catalog serving thousands of daily shoppers, with a real-time admin dashboard for active users and geo-traffic analytics.</p>
+      <sub><code>Next.js</code> · <code>Supabase</code> · <code>Cloudflare R2</code> · <code>Upstash Redis</code></sub>
+    </td>
+  </tr>
+  <tr>
+    <td width="50%" valign="top">
+      <strong><a href="https://weesho.vercel.app/">5. Weesho — E-Commerce &amp; Admin</a></strong><br />
+      <sub>Live · <a href="https://github.com/iayushsahu/weesho-shop">Shop</a> · <a href="https://github.com/iayushsahu/iayushsahu-weesho-admin-v2">Admin</a> <em>(private)</em></sub>
+      <p>Full-featured e-commerce platform with a customer storefront and dedicated admin panel for catalog, order, inventory management, and role-based access.</p>
+      <sub><code>Next.js</code> · <code>React</code> · <code>Vercel</code> · <code>RBAC</code></sub>
+    </td>
+    <td width="50%" valign="top">
+      <strong>6. Various Tools &amp; Projects</strong><br />
+      <sub>Utilities · Automation · Web Clones</sub>
+      <p><a href="https://github.com/iayushsahu/trade-journal">trade-journal</a> <em>(private)</em> · <a href="https://github.com/iayushsahu/trading-tools">trading-tools</a> · <a href="https://github.com/iayushsahu/utility-tools">utility-tools</a> <em>(private)</em> · <a href="https://github.com/iayushsahu/forex-alert-server">forex-alert-server</a> <em>(private · automation)</em> · <a href="https://github.com/iayushsahu/twitter-clone">twitter-clone</a> · <a href="https://github.com/iayushsahu/spotify-clone-static">spotify-clone-static</a></p>
+      <sub><code>JavaScript</code> · <code>Express.js</code> · <code>MongoDB</code> · <code>HTML/CSS</code></sub>
     </td>
   </tr>
 </table>
@@ -137,17 +137,6 @@ Outside enterprise platforms, I build full-stack web products with **Next.js**, 
     <img alt="Contribution Activity Graph and Heatmap" src="./assets/activity-dark.svg" width="100%" />
   </picture>
 </div>
-
-#### Contribution Activity Highlights
-
-| # | Project | Repository | Live |
-| :---: | :--- | :--- | :--- |
-| **1** | **RAG Pipeline POC** | [poc-rag-pipeline](https://github.com/iayushsahu/poc-rag-pipeline) | — |
-| **2** | **fxAyu Trade Logger** | [fxAyu_trade-logger_serverless](https://github.com/iayushsahu/fxAyu_trade-logger_serverless) · [fxAyu_trade-logger_client](https://github.com/iayushsahu/fxAyu_trade-logger_client) *(private)* | [fxayu.vercel.app](https://fxayu.vercel.app/) |
-| **3** | **File Transformer v3** | [File-Transformer-v3](https://github.com/iayushsahu/File-Transformer-v3) *(private)* | [file-transformer-v3.vercel.app](https://file-transformer-v3.vercel.app/) |
-| **4** | **Viral Products** | [viral-products](https://github.com/iayushsahu/viral-products) *(private)* | [viral-products.shop](https://viral-products.shop/) |
-| **5** | **Weesho E-Commerce &amp; Admin** | [weesho-shop](https://github.com/iayushsahu/weesho-shop) · [iayushsahu-weesho-admin-v2](https://github.com/iayushsahu/iayushsahu-weesho-admin-v2) *(private)* | [weesho.vercel.app](https://weesho.vercel.app/) |
-| **6** | **Various Tools &amp; Projects** | [trade-journal](https://github.com/iayushsahu/trade-journal) *(private)* · [trading-tools](https://github.com/iayushsahu/trading-tools) · [utility-tools](https://github.com/iayushsahu/utility-tools) *(private)* · [forex-alert-server](https://github.com/iayushsahu/forex-alert-server) *(private · automation)* · [twitter-clone](https://github.com/iayushsahu/twitter-clone) · [spotify-clone-static](https://github.com/iayushsahu/spotify-clone-static) | — |
 
 <br />
 
