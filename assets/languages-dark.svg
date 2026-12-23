@@ -64,5 +64,5 @@
 
   <text x="24" y="182" class="sans" font-size="11" fill="#9aa4b8">Enterprise stack: Groovy, Apache Camel, SQL &amp; Amelia BPN</text>
   <line x1="24" y1="200" x2="418" y2="200" stroke="#1a2230" stroke-width="1"/>
-  <text x="24" y="219" class="mono" font-size="9.5" fill="#6e7a90">2021: 17 · 2022: 170 · 2023: 48 · 2024: 34 · 2025: 726 · 2026: 895</text>
+  <text x="24" y="219" class="mono" font-size="9.5" fill="#6e7a90">2021: 17 · 2022: 170 · 2023: 48 · 2024: 34 · 2025: 726 · 2026: 896</text>
 </svg>
