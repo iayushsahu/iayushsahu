@@ -1,0 +1,67 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="442" height="206" viewBox="0 0 442 206" role="img" aria-label="Top Languages on GitHub for Ayush Sahu">
+  <defs>
+    <clipPath id="barClip-light">
+      <rect x="24" y="68" width="394" height="12" rx="6"/>
+    </clipPath>
+    <linearGradient id="sheen-light" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#ffffff" stop-opacity="0"/>
+      <stop offset="50%" stop-color="#ffffff" stop-opacity="0.22"/>
+      <stop offset="100%" stop-color="#ffffff" stop-opacity="0"/>
+    </linearGradient>
+    <style>
+      .sans { font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Inter', Helvetica, Arial, sans-serif; }
+      .mono { font-family: 'JetBrains Mono', 'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, monospace; }
+      @keyframes sheenMove {
+        0% { transform: translateX(-160px); }
+        100% { transform: translateX(554px); }
+      }
+      .sheen { animation: sheenMove 4.5s ease-in-out infinite; }
+    </style>
+  </defs>
+  <rect x="0.5" y="0.5" width="441" height="205" rx="14" fill="#ffffff" stroke="#d0d7de" stroke-width="1"/>
+
+  <text x="24" y="34" class="mono" font-size="11" font-weight="700" fill="#57606a" letter-spacing="1">TOP LANGUAGES</text>
+  <text x="418" y="34" text-anchor="end" class="mono" font-size="10.5" fill="#6e7781">Public repo bytes</text>
+  <line x1="24" y1="48" x2="418" y2="48" stroke="#e1e6ec" stroke-width="1"/>
+
+  <rect x="24" y="68" width="394" height="12" rx="6" fill="#eef2f7"/>
+  <g clip-path="url(#barClip-light)">
+    <rect x="24.00" y="68" width="192.07" height="12" fill="#e34c26"/><rect x="216.07" y="68" width="68.62" height="12" fill="#f1e05a"/><rect x="284.69" y="68" width="47.33" height="12" fill="#3178c6"/><rect x="332.02" y="68" width="41.81" height="12" fill="#663399"/><rect x="373.83" y="68" width="25.24" height="12" fill="#b07219"/><rect x="399.07" y="68" width="18.93" height="12" fill="#3572A5"/>
+    <rect x="24" y="68" width="120" height="12" fill="url(#sheen-light)" class="sheen"/>
+  </g>
+
+  
+  <g>
+    <circle cx="29" cy="100" r="4.5" fill="#e34c26"/>
+    <text x="40" y="104" class="sans" font-size="12.5" font-weight="600" fill="#1f2328">HTML</text>
+    <text x="208" y="104" text-anchor="end" class="mono" font-size="11.5" fill="#57606a">48.7%</text>
+  </g>
+  <g>
+    <circle cx="233" cy="100" r="4.5" fill="#f1e05a"/>
+    <text x="244" y="104" class="sans" font-size="12.5" font-weight="600" fill="#1f2328">JavaScript</text>
+    <text x="412" y="104" text-anchor="end" class="mono" font-size="11.5" fill="#57606a">17.4%</text>
+  </g>
+  <g>
+    <circle cx="29" cy="122" r="4.5" fill="#3178c6"/>
+    <text x="40" y="126" class="sans" font-size="12.5" font-weight="600" fill="#1f2328">TypeScript</text>
+    <text x="208" y="126" text-anchor="end" class="mono" font-size="11.5" fill="#57606a">12.0%</text>
+  </g>
+  <g>
+    <circle cx="233" cy="122" r="4.5" fill="#663399"/>
+    <text x="244" y="126" class="sans" font-size="12.5" font-weight="600" fill="#1f2328">CSS</text>
+    <text x="412" y="126" text-anchor="end" class="mono" font-size="11.5" fill="#57606a">10.6%</text>
+  </g>
+  <g>
+    <circle cx="29" cy="144" r="4.5" fill="#b07219"/>
+    <text x="40" y="148" class="sans" font-size="12.5" font-weight="600" fill="#1f2328">Java</text>
+    <text x="208" y="148" text-anchor="end" class="mono" font-size="11.5" fill="#57606a">6.4%</text>
+  </g>
+  <g>
+    <circle cx="233" cy="144" r="4.5" fill="#3572A5"/>
+    <text x="244" y="148" class="sans" font-size="12.5" font-weight="600" fill="#1f2328">Python</text>
+    <text x="412" y="148" text-anchor="end" class="mono" font-size="11.5" fill="#57606a">4.8%</text>
+  </g>
+
+  <line x1="24" y1="170" x2="418" y2="170" stroke="#e1e6ec" stroke-width="1"/>
+  <text x="24" y="189" class="sans" font-size="11" fill="#6e7781">Enterprise work also uses Groovy, Apache Camel, SQL &amp; Amelia BPN</text>
+</svg>

@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="900" height="62" viewBox="0 0 900 62" role="img" aria-label="Footer divider">
+  <defs>
+    <linearGradient id="footGrad-light" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#4f5bd5" stop-opacity="0"/>
+      <stop offset="30%" stop-color="#4f5bd5" stop-opacity="0.7"/>
+      <stop offset="50%" stop-color="#0891b2" stop-opacity="0.9"/>
+      <stop offset="70%" stop-color="#059669" stop-opacity="0.7"/>
+      <stop offset="100%" stop-color="#059669" stop-opacity="0"/>
+    </linearGradient>
+    <style>
+      .mono { font-family: 'JetBrains Mono', 'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, monospace; }
+      @keyframes blinkDot {
+        0%, 100% { opacity: 1; }
+        50% { opacity: 0.35; }
+      }
+      .dot { animation: blinkDot 2.8s ease-in-out infinite; }
+    </style>
+  </defs>
+  <rect x="24" y="13.25" width="852" height="1.5" rx="0.75" fill="url(#footGrad-light)"/>
+  <circle cx="450" cy="14" r="3" fill="#0891b2" class="dot"/>
+  <text x="450" y="42" text-anchor="middle" class="mono" font-size="11" fill="#6e7781">Built by Ayush Sahu · Self-hosted SVGs refreshed daily via GitHub Actions</text>
+</svg>
