@@ -7,7 +7,7 @@
 </div>
 
 <p align="center">
-  <a href="https://iayushsahu.github.io/portfolio.v2">
+  <a href="https://ayush-portfolio-code64.vercel.app/">
     <img src="https://custom-icon-badges.demolab.com/badge/Portfolio-4f5bd5?style=for-the-badge&logo=globe&logoColor=white" alt="Portfolio" />
   </a>
   <a href="https://www.linkedin.com/in/iayushsahu">
@@ -16,7 +16,7 @@
   <a href="mailto:ayushsahu.code64@gmail.com">
     <img src="https://img.shields.io/badge/Email-1f2937?style=for-the-badge&logo=gmail&logoColor=EA4335" alt="Email" />
   </a>
-  <a href="https://docs.google.com/viewer?url=https://raw.githubusercontent.com/iayushsahu/my-resume/main/Ayush_sahu_Cv.pdf">
+  <a href="./ayush_sahu_cv.pdf">
     <img src="https://custom-icon-badges.demolab.com/badge/Resume-1f2937?style=for-the-badge&logo=file-text&logoColor=white" alt="Resume" />
   </a>
   <a href="https://github.com/iayushsahu">
@@ -89,8 +89,8 @@ Outside enterprise platforms, I build full-stack web products with **Next.js**, 
       <sub><code>JavaScript</code> · <code>JSON</code> · <code>Web UI</code></sub>
     </td>
     <td width="50%" valign="top">
-      <strong><a href="https://github.com/iayushsahu/ayush-portfolio-4-nov">Portfolio v3 (TypeScript)</a></strong><br />
-      <sub>Open Source · Personal Site</sub>
+      <strong><a href="https://ayush-portfolio-code64.vercel.app/">Portfolio (Live)</a> · <a href="https://github.com/iayushsahu/ayush-portfolio-4-nov">Source</a></strong><br />
+      <sub>Live · Personal Site</sub>
       <p>Modern portfolio built with React 18, TypeScript, Vite, and Tailwind CSS v4 showcasing enterprise case studies across banking, telecom, and HR.</p>
       <sub><code>React</code> · <code>TypeScript</code> · <code>Vite</code> · <code>Tailwind CSS</code></sub>
     </td>
@@ -137,6 +137,17 @@ Outside enterprise platforms, I build full-stack web products with **Next.js**, 
     <img alt="Contribution Activity Graph and Heatmap" src="./assets/activity-dark.svg" width="100%" />
   </picture>
 </div>
+
+#### Contribution Activity Highlights
+
+| # | Project | Repository | Live |
+| :---: | :--- | :--- | :--- |
+| **1** | **RAG Pipeline POC** | [poc-rag-pipeline](https://github.com/iayushsahu/poc-rag-pipeline) | — |
+| **2** | **fxAyu Trade Logger** | [fxAyu_trade-logger_serverless](https://github.com/iayushsahu/fxAyu_trade-logger_serverless) · [fxAyu_trade-logger_client](https://github.com/iayushsahu/fxAyu_trade-logger_client) *(private)* | [fxayu.vercel.app](https://fxayu.vercel.app/) |
+| **3** | **File Transformer v3** | [File-Transformer-v3](https://github.com/iayushsahu/File-Transformer-v3) *(private)* | [file-transformer-v3.vercel.app](https://file-transformer-v3.vercel.app/) |
+| **4** | **Viral Products** | [viral-products](https://github.com/iayushsahu/viral-products) *(private)* | [viral-products.shop](https://viral-products.shop/) |
+| **5** | **Weesho E-Commerce &amp; Admin** | [weesho-shop](https://github.com/iayushsahu/weesho-shop) · [iayushsahu-weesho-admin-v2](https://github.com/iayushsahu/iayushsahu-weesho-admin-v2) *(private)* | [weesho.vercel.app](https://weesho.vercel.app/) |
+| **6** | **Various Tools &amp; Projects** | [trade-journal](https://github.com/iayushsahu/trade-journal) *(private)* · [trading-tools](https://github.com/iayushsahu/trading-tools) · [utility-tools](https://github.com/iayushsahu/utility-tools) *(private)* · [forex-alert-server](https://github.com/iayushsahu/forex-alert-server) *(private · automation)* · [twitter-clone](https://github.com/iayushsahu/twitter-clone) · [spotify-clone-static](https://github.com/iayushsahu/spotify-clone-static) | — |
 
 <br />
 

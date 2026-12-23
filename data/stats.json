@@ -1,14 +1,52 @@
 {
   "username": "iayushsahu",
   "name": "Ayush",
+  "created_year": 2021,
   "followers": 2,
   "following": 8,
   "public_repos": 44,
   "total_stars": 19,
+  "lifetime_stars": 19,
   "total_forks": 1,
-  "total_contributions": 1171,
-  "public_commits": 65,
+  "total_contributions": 1172,
+  "public_commits": 66,
   "restricted_contributions": 1101,
+  "lifetime_public_commits": 395,
+  "lifetime_restricted": 1449,
+  "lifetime_commits": 1844,
+  "lifetime_contributions": 1890,
+  "yearly_contributions": {
+    "2021": {
+      "public_commits": 11,
+      "restricted": 0,
+      "total": 17
+    },
+    "2022": {
+      "public_commits": 151,
+      "restricted": 5,
+      "total": 170
+    },
+    "2023": {
+      "public_commits": 41,
+      "restricted": 1,
+      "total": 48
+    },
+    "2024": {
+      "public_commits": 30,
+      "restricted": 2,
+      "total": 34
+    },
+    "2025": {
+      "public_commits": 99,
+      "restricted": 614,
+      "total": 726
+    },
+    "2026": {
+      "public_commits": 63,
+      "restricted": 827,
+      "total": 895
+    }
+  },
   "total_prs": 0,
   "total_issues": 0,
   "active_days": 56,
@@ -21,38 +59,38 @@
   "languages": [
     {
       "name": "HTML",
-      "bytes": 755542,
-      "pct": 47.5,
+      "bytes": 766816,
+      "pct": 43.7,
       "color": "#e34c26"
     },
     {
       "name": "JavaScript",
-      "bytes": 270860,
+      "bytes": 298258,
       "pct": 17.0,
       "color": "#f1e05a"
     },
     {
-      "name": "TypeScript",
-      "bytes": 186744,
-      "pct": 11.7,
-      "color": "#3178c6"
+      "name": "Python",
+      "bytes": 213535,
+      "pct": 12.2,
+      "color": "#3572A5"
     },
     {
       "name": "CSS",
-      "bytes": 164621,
-      "pct": 10.3,
+      "bytes": 188417,
+      "pct": 10.7,
       "color": "#663399"
     },
     {
-      "name": "Python",
-      "bytes": 113203,
-      "pct": 7.1,
-      "color": "#3572A5"
+      "name": "TypeScript",
+      "bytes": 186744,
+      "pct": 10.6,
+      "color": "#3178c6"
     },
     {
       "name": "Java",
       "bytes": 99714,
-      "pct": 6.3,
+      "pct": 5.7,
       "color": "#b07219"
     }
   ],
@@ -109,7 +147,7 @@
     192,
     174,
     70,
-    43
+    44
   ],
   "month_labels": [
     {
@@ -634,7 +672,7 @@
       0,
       0,
       0,
-      43
+      44
     ]
   ],
   "updated_at": "2026-12-23"

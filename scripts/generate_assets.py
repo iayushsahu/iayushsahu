@@ -93,6 +93,7 @@ query($login: String!) {
     login
     bio
     location
+    createdAt
     followers { totalCount }
     following { totalCount }
     repositories(first: 100, ownerAffiliations: OWNER, isFork: false, privacy: PUBLIC) {
@@ -135,10 +136,8 @@ def esc(value: Any) -> str:
     return html.escape(str(value), quote=True)
 
 
-def fetch_github_data(username: str, token: str) -> dict[str, Any]:
-    payload = json.dumps(
-        {"query": GRAPHQL_QUERY, "variables": {"login": username}}
-    ).encode("utf-8")
+def _graphql_post(query: str, variables: dict[str, Any], token: str) -> dict[str, Any]:
+    payload = json.dumps({"query": query, "variables": variables}).encode("utf-8")
     req = urllib.request.Request(
         "https://api.github.com/graphql",
         data=payload,
@@ -156,7 +155,58 @@ def fetch_github_data(username: str, token: str) -> dict[str, Any]:
     return raw["data"]["user"]
 
 
-def normalize_stats(user: dict[str, Any]) -> dict[str, Any]:
+def fetch_github_data(username: str, token: str) -> dict[str, Any]:
+    return _graphql_post(GRAPHQL_QUERY, {"login": username}, token)
+
+
+def fetch_lifetime_data(username: str, created_year: int, token: str) -> dict[str, Any]:
+    end_year = dt.date.today().year
+    aliases = []
+    for y in range(created_year, end_year + 1):
+        aliases.append(
+            f'  y{y}: contributionsCollection(from: "{y}-01-01T00:00:00Z", to: "{y}-12-31T23:59:59Z") {{\n'
+            "    totalCommitContributions\n"
+            "    restrictedContributionsCount\n"
+            "    contributionCalendar { totalContributions }\n"
+            "  }"
+        )
+    query = "query($login: String!) {\n  user(login: $login) {\n" + "\n".join(aliases) + "\n  }\n}"
+    return _graphql_post(query, {"login": username}, token)
+
+
+def summarize_lifetime(lifetime_user: dict[str, Any] | None, created_year: int) -> dict[str, Any]:
+    if not lifetime_user:
+        return {}
+    yearly: dict[str, dict[str, int]] = {}
+    pub_total = 0
+    res_total = 0
+    cal_total = 0
+    for key in sorted(lifetime_user.keys()):
+        if not key.startswith("y") or not key[1:].isdigit():
+            continue
+        col = lifetime_user[key] or {}
+        pub = int(col.get("totalCommitContributions", 0))
+        res = int(col.get("restrictedContributionsCount", 0))
+        cal = int((col.get("contributionCalendar") or {}).get("totalContributions", 0))
+        yearly[key[1:]] = {"public_commits": pub, "restricted": res, "total": cal}
+        pub_total += pub
+        res_total += res
+        cal_total += cal
+    return {
+        "created_year": created_year,
+        "lifetime_public_commits": pub_total,
+        "lifetime_restricted": res_total,
+        "lifetime_commits": pub_total + res_total,
+        "lifetime_contributions": cal_total,
+        "yearly_contributions": yearly,
+    }
+
+
+def normalize_stats(
+    user: dict[str, Any],
+    lifetime: dict[str, Any] | None = None,
+    cached: dict[str, Any] | None = None,
+) -> dict[str, Any]:
     repos_info = user.get("repositories", {})
     repo_nodes = repos_info.get("nodes", [])
     total_repos = int(repos_info.get("totalCount", len(repo_nodes)))
@@ -248,17 +298,36 @@ def normalize_stats(user: dict[str, Any]) -> dict[str, Any]:
 
     updated_date = days[-1]["date"] if days else dt.date.today().isoformat()
 
+    created_raw = user.get("createdAt") or ""
+    try:
+        created_year = int(created_raw[:4])
+    except (ValueError, TypeError):
+        created_year = int((cached or {}).get("created_year", 2021))
+
+    life_pub = int((lifetime or {}).get("lifetime_public_commits", (cached or {}).get("lifetime_public_commits", public_commits)))
+    life_res = int((lifetime or {}).get("lifetime_restricted", (cached or {}).get("lifetime_restricted", restricted)))
+    life_commits = int((lifetime or {}).get("lifetime_commits", (cached or {}).get("lifetime_commits", life_pub + life_res)))
+    life_contrib = int((lifetime or {}).get("lifetime_contributions", (cached or {}).get("lifetime_contributions", total_contributions)))
+    yearly = (lifetime or {}).get("yearly_contributions") or (cached or {}).get("yearly_contributions") or {}
+
     return {
         "username": user.get("login", GITHUB_USERNAME),
         "name": user.get("name") or "Ayush Sahu",
+        "created_year": created_year,
         "followers": int(user.get("followers", {}).get("totalCount", 0)),
         "following": int(user.get("following", {}).get("totalCount", 0)),
         "public_repos": total_repos,
         "total_stars": total_stars,
+        "lifetime_stars": total_stars,
         "total_forks": total_forks,
         "total_contributions": total_contributions,
         "public_commits": public_commits,
         "restricted_contributions": restricted,
+        "lifetime_public_commits": life_pub,
+        "lifetime_restricted": life_res,
+        "lifetime_commits": life_commits,
+        "lifetime_contributions": life_contrib,
+        "yearly_contributions": yearly,
         "total_prs": total_prs,
         "total_issues": total_issues,
         "active_days": active_days,
@@ -442,20 +511,30 @@ def render_hero(stats: dict[str, Any], theme_name: str) -> str:
 
 def render_stats(stats: dict[str, Any], theme_name: str) -> str:
     t = THEMES[theme_name]
-    w, h = 442, 206
+    w, h = 442, 236
     updated = format_month_year(stats["updated_at"])
     total_contrib = f"{stats['total_contributions']:,}"
     pub = stats["public_commits"]
     priv = stats["restricted_contributions"]
     sub_contrib = f"{pub} public · {priv:,} private" if priv > 0 else f"{pub} commits this year"
 
-    star_lbl = "star" if stats["total_stars"] == 1 else "stars"
+    life_commits = int(stats.get("lifetime_commits", pub + priv))
+    life_pub = int(stats.get("lifetime_public_commits", pub))
+    life_res = int(stats.get("lifetime_restricted", priv))
+    created_year = int(stats.get("created_year", 2021))
+    sub_life = (
+        f"{life_pub:,} public · {life_res:,} private"
+        if life_res > 0
+        else f"Public commits since {created_year}"
+    )
+
+    life_stars = int(stats.get("lifetime_stars", stats["total_stars"]))
     fork_lbl = "fork" if stats["total_forks"] == 1 else "forks"
     items = [
         ("CONTRIBUTIONS (1Y)", total_contrib, sub_contrib, t["accent_soft"]),
-        ("PUBLIC REPOSITORIES", str(stats["public_repos"]), f"{stats['total_stars']} {star_lbl} · {stats['total_forks']} {fork_lbl}", t["cyan"]),
+        ("LIFETIME COMMITS", f"{life_commits:,}", sub_life, t["cyan"]),
+        ("LIFETIME STARS", f"{life_stars:,}", f"{stats['public_repos']} public repos · {stats['total_forks']} {fork_lbl}", t["amber"]),
         ("LONGEST STREAK", f"{stats['longest_streak']} days", f"Current: {stats['current_streak']}d · {stats['active_days']} active days", t["green"]),
-        ("FOLLOWERS & REACH", str(stats["followers"]), f"Following {stats['following']} · Peak {stats['peak_day']['count']}/d", t["amber"]),
     ]
 
     cells = []
@@ -469,6 +548,11 @@ def render_stats(stats: dict[str, Any], theme_name: str) -> str:
     <text x="{cx}" y="{cy + 39}" class="sans" font-size="25" font-weight="700" fill="{t['fg']}" letter-spacing="-0.6">{esc(value)}</text>
     <text x="{cx}" y="{cy + 55}" class="sans" font-size="11" fill="{t['muted']}">{esc(sub)}</text>
   </g>""")
+
+    footer_line = (
+        f"Followers: {stats['followers']} · Following: {stats['following']} · "
+        f"Peak day: {stats['peak_day']['count']} · Since {created_year}"
+    )
 
     return f"""<svg xmlns="http://www.w3.org/2000/svg" width="{w}" height="{h}" viewBox="0 0 {w} {h}" role="img" aria-label="GitHub Overview Stats for Ayush Sahu">
   <defs>
@@ -490,17 +574,20 @@ def render_stats(stats: dict[str, Any], theme_name: str) -> str:
   <line x1="24" y1="48" x2="{w-24}" y2="48" stroke="{t['border_soft']}" stroke-width="1"/>
 
   <!-- Crosshair dividers -->
-  <line x1="215" y1="62" x2="215" y2="{h-18}" stroke="{t['border_soft']}" stroke-width="1"/>
+  <line x1="215" y1="62" x2="215" y2="196" stroke="{t['border_soft']}" stroke-width="1"/>
   <line x1="24" y1="124" x2="{w-24}" y2="124" stroke="{t['border_soft']}" stroke-width="1"/>
 
   {''.join(cells)}
+
+  <line x1="24" y1="200" x2="{w-24}" y2="200" stroke="{t['border_soft']}" stroke-width="1"/>
+  <text x="24" y="219" class="mono" font-size="10" fill="{t['dim']}">{esc(footer_line)}</text>
 </svg>
 """
 
 
 def render_languages(stats: dict[str, Any], theme_name: str) -> str:
     t = THEMES[theme_name]
-    w, h = 442, 206
+    w, h = 442, 236
     langs = stats.get("languages", [])[:6]
     bar_x, bar_y, bar_w, bar_h = 24, 68, w - 48, 12
 
@@ -521,13 +608,20 @@ def render_languages(stats: dict[str, Any], theme_name: str) -> str:
         col = i % 2
         row = i // 2
         lx = 24 + col * 204
-        ly = 104 + row * 22
+        ly = 106 + row * 24
         legend.append(f"""
   <g>
     <circle cx="{lx + 5}" cy="{ly - 4}" r="4.5" fill="{esc(lang['color'])}"/>
     <text x="{lx + 16}" y="{ly}" class="sans" font-size="12.5" font-weight="600" fill="{t['fg']}">{esc(lang['name'])}</text>
     <text x="{lx + 184}" y="{ly}" text-anchor="end" class="mono" font-size="11.5" fill="{t['muted']}">{lang['pct']:.1f}%</text>
   </g>""")
+
+    yearly = stats.get("yearly_contributions") or {}
+    if yearly:
+        year_parts = [f"{yr}: {vals.get('total', 0)}" for yr, vals in sorted(yearly.items())[-6:]]
+        bottom_note = " · ".join(year_parts)
+    else:
+        bottom_note = "Enterprise work also uses Groovy, Apache Camel, SQL & Amelia BPN"
 
     return f"""<svg xmlns="http://www.w3.org/2000/svg" width="{w}" height="{h}" viewBox="0 0 {w} {h}" role="img" aria-label="Top Languages on GitHub for Ayush Sahu">
   <defs>
@@ -563,8 +657,9 @@ def render_languages(stats: dict[str, Any], theme_name: str) -> str:
 
   {''.join(legend)}
 
-  <line x1="24" y1="170" x2="{w-24}" y2="170" stroke="{t['border_soft']}" stroke-width="1"/>
-  <text x="24" y="189" class="sans" font-size="11" fill="{t['dim']}">Enterprise work also uses Groovy, Apache Camel, SQL &amp; Amelia BPN</text>
+  <text x="24" y="182" class="sans" font-size="11" fill="{t['muted']}">Enterprise stack: Groovy, Apache Camel, SQL &amp; Amelia BPN</text>
+  <line x1="24" y1="200" x2="{w-24}" y2="200" stroke="{t['border_soft']}" stroke-width="1"/>
+  <text x="24" y="219" class="mono" font-size="9.5" fill="{t['dim']}">{esc(bottom_note)}</text>
 </svg>
 """
 
@@ -700,8 +795,9 @@ def render_activity(stats: dict[str, Any], theme_name: str) -> str:
         )
 
     peak_day_info = stats.get("peak_day", {})
+    life_total = int(stats.get("lifetime_contributions", stats["total_contributions"]))
     summary_pill = (
-        f"{stats['total_contributions']:,} contributions · Peak day: {peak_day_info.get('count', 0)}"
+        f"{stats['total_contributions']:,} (1Y) · {life_total:,} lifetime · Peak: {peak_day_info.get('count', 0)}/d"
     )
 
     return f"""<svg xmlns="http://www.w3.org/2000/svg" width="{w}" height="{h}" viewBox="0 0 {w} {h}" role="img" aria-label="Contribution Activity Graph and Heatmap for Ayush Sahu">
@@ -849,6 +945,7 @@ def render_footer(theme_name: str) -> str:
 def main() -> int:
     parser = argparse.ArgumentParser(description="Generate profile README SVG assets.")
     parser.add_argument("--input", type=Path, help="Optional path to raw GraphQL JSON response.")
+    parser.add_argument("--lifetime-input", type=Path, help="Optional path to raw lifetime GraphQL JSON response.")
     parser.add_argument("--username", default=GITHUB_USERNAME, help="GitHub username.")
     args = parser.parse_args()
 
@@ -856,27 +953,41 @@ def main() -> int:
     DATA_PATH.parent.mkdir(parents=True, exist_ok=True)
 
     token = os.environ.get("GITHUB_TOKEN") or os.environ.get("GH_TOKEN") or ""
+    cached = json.loads(DATA_PATH.read_text(encoding="utf-8")) if DATA_PATH.exists() else {}
     stats: dict[str, Any]
 
     if args.input and args.input.exists():
         raw = json.loads(args.input.read_text(encoding="utf-8"))
         user = raw.get("data", {}).get("user", raw)
-        stats = normalize_stats(user)
+        created_year = int((user.get("createdAt") or str(cached.get("created_year", 2021)))[:4])
+        lifetime = None
+        if args.lifetime_input and args.lifetime_input.exists():
+            lraw = json.loads(args.lifetime_input.read_text(encoding="utf-8"))
+            luser = lraw.get("data", {}).get("user", lraw)
+            lifetime = summarize_lifetime(luser, created_year)
+        stats = normalize_stats(user, lifetime=lifetime, cached=cached)
         DATA_PATH.write_text(json.dumps(stats, indent=2) + "\n", encoding="utf-8")
         print(f"Loaded stats from {args.input} and updated {DATA_PATH.relative_to(ROOT)}")
     elif token:
         try:
             user = fetch_github_data(args.username, token)
-            stats = normalize_stats(user)
+            created_year = int((user.get("createdAt") or "2021")[:4])
+            lifetime = None
+            try:
+                luser = fetch_lifetime_data(args.username, created_year, token)
+                lifetime = summarize_lifetime(luser, created_year)
+            except Exception as lexc:
+                print(f"Warning: lifetime fetch failed ({lexc}); keeping cached lifetime totals", file=sys.stderr)
+            stats = normalize_stats(user, lifetime=lifetime, cached=cached)
             DATA_PATH.write_text(json.dumps(stats, indent=2) + "\n", encoding="utf-8")
-            print(f"Fetched live GitHub stats for {args.username}")
+            print(f"Fetched live GitHub stats for {args.username} (lifetime commits: {stats['lifetime_commits']})")
         except Exception as exc:
             print(f"Warning: live fetch failed ({exc}); falling back to {DATA_PATH}", file=sys.stderr)
             if not DATA_PATH.exists():
                 raise
-            stats = json.loads(DATA_PATH.read_text(encoding="utf-8"))
-    elif DATA_PATH.exists():
-        stats = json.loads(DATA_PATH.read_text(encoding="utf-8"))
+            stats = cached
+    elif cached:
+        stats = cached
         print(f"Using cached stats snapshot from {DATA_PATH.relative_to(ROOT)}")
     else:
         print("Error: no --input, no GITHUB_TOKEN, and no cached data/stats.json", file=sys.stderr)

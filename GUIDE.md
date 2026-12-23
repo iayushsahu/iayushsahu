@@ -29,7 +29,7 @@ This repository is an upgraded clone of [`iayushsahu/iayushsahu`](https://github
 │   └── footer-{dark,light}.svg          # Minimal animated footer divider
 ├── data/stats.json                      # Cached GraphQL snapshot for offline runs
 ├── scripts/generate_assets.py           # Zero-dependency Python SVG generator
-├── Ayush_sahu_Cv.pdf                    # Preserved from original repository
+├── ayush_sahu_cv.pdf                    # Updated CV from my-resume repository
 ├── GUIDE.md                             # This guide
 └── README.md                            # Live GitHub profile README
 ```
