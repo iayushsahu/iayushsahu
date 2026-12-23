@@ -26,7 +26,7 @@
 
   <rect x="24" y="68" width="394" height="12" rx="6" fill="#161d2c"/>
   <g clip-path="url(#barClip-dark)">
-    <rect x="24.00" y="68" width="192.07" height="12" fill="#e34c26"/><rect x="216.07" y="68" width="68.62" height="12" fill="#f1e05a"/><rect x="284.69" y="68" width="47.33" height="12" fill="#3178c6"/><rect x="332.02" y="68" width="41.81" height="12" fill="#663399"/><rect x="373.83" y="68" width="25.24" height="12" fill="#b07219"/><rect x="399.07" y="68" width="18.93" height="12" fill="#3572A5"/>
+    <rect x="24.00" y="68" width="187.34" height="12" fill="#e34c26"/><rect x="211.34" y="68" width="67.05" height="12" fill="#f1e05a"/><rect x="278.38" y="68" width="46.14" height="12" fill="#3178c6"/><rect x="324.53" y="68" width="40.62" height="12" fill="#663399"/><rect x="365.15" y="68" width="28.00" height="12" fill="#3572A5"/><rect x="393.15" y="68" width="24.85" height="12" fill="#b07219"/>
     <rect x="24" y="68" width="120" height="12" fill="url(#sheen-dark)" class="sheen"/>
   </g>
 
@@ -34,32 +34,32 @@
   <g>
     <circle cx="29" cy="100" r="4.5" fill="#e34c26"/>
     <text x="40" y="104" class="sans" font-size="12.5" font-weight="600" fill="#edf0f6">HTML</text>
-    <text x="208" y="104" text-anchor="end" class="mono" font-size="11.5" fill="#9aa4b8">48.7%</text>
+    <text x="208" y="104" text-anchor="end" class="mono" font-size="11.5" fill="#9aa4b8">47.5%</text>
   </g>
   <g>
     <circle cx="233" cy="100" r="4.5" fill="#f1e05a"/>
     <text x="244" y="104" class="sans" font-size="12.5" font-weight="600" fill="#edf0f6">JavaScript</text>
-    <text x="412" y="104" text-anchor="end" class="mono" font-size="11.5" fill="#9aa4b8">17.4%</text>
+    <text x="412" y="104" text-anchor="end" class="mono" font-size="11.5" fill="#9aa4b8">17.0%</text>
   </g>
   <g>
     <circle cx="29" cy="122" r="4.5" fill="#3178c6"/>
     <text x="40" y="126" class="sans" font-size="12.5" font-weight="600" fill="#edf0f6">TypeScript</text>
-    <text x="208" y="126" text-anchor="end" class="mono" font-size="11.5" fill="#9aa4b8">12.0%</text>
+    <text x="208" y="126" text-anchor="end" class="mono" font-size="11.5" fill="#9aa4b8">11.7%</text>
   </g>
   <g>
     <circle cx="233" cy="122" r="4.5" fill="#663399"/>
     <text x="244" y="126" class="sans" font-size="12.5" font-weight="600" fill="#edf0f6">CSS</text>
-    <text x="412" y="126" text-anchor="end" class="mono" font-size="11.5" fill="#9aa4b8">10.6%</text>
+    <text x="412" y="126" text-anchor="end" class="mono" font-size="11.5" fill="#9aa4b8">10.3%</text>
   </g>
   <g>
-    <circle cx="29" cy="144" r="4.5" fill="#b07219"/>
-    <text x="40" y="148" class="sans" font-size="12.5" font-weight="600" fill="#edf0f6">Java</text>
-    <text x="208" y="148" text-anchor="end" class="mono" font-size="11.5" fill="#9aa4b8">6.4%</text>
+    <circle cx="29" cy="144" r="4.5" fill="#3572A5"/>
+    <text x="40" y="148" class="sans" font-size="12.5" font-weight="600" fill="#edf0f6">Python</text>
+    <text x="208" y="148" text-anchor="end" class="mono" font-size="11.5" fill="#9aa4b8">7.1%</text>
   </g>
   <g>
-    <circle cx="233" cy="144" r="4.5" fill="#3572A5"/>
-    <text x="244" y="148" class="sans" font-size="12.5" font-weight="600" fill="#edf0f6">Python</text>
-    <text x="412" y="148" text-anchor="end" class="mono" font-size="11.5" fill="#9aa4b8">4.8%</text>
+    <circle cx="233" cy="144" r="4.5" fill="#b07219"/>
+    <text x="244" y="148" class="sans" font-size="12.5" font-weight="600" fill="#edf0f6">Java</text>
+    <text x="412" y="148" text-anchor="end" class="mono" font-size="11.5" fill="#9aa4b8">6.3%</text>
   </g>
 
   <line x1="24" y1="170" x2="418" y2="170" stroke="#1a2230" stroke-width="1"/>

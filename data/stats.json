@@ -3,11 +3,11 @@
   "name": "Ayush",
   "followers": 2,
   "following": 8,
-  "public_repos": 43,
+  "public_repos": 44,
   "total_stars": 19,
   "total_forks": 1,
-  "total_contributions": 1169,
-  "public_commits": 64,
+  "total_contributions": 1171,
+  "public_commits": 65,
   "restricted_contributions": 1101,
   "total_prs": 0,
   "total_issues": 0,
@@ -22,38 +22,38 @@
     {
       "name": "HTML",
       "bytes": 755542,
-      "pct": 48.7,
+      "pct": 47.5,
       "color": "#e34c26"
     },
     {
       "name": "JavaScript",
       "bytes": 270860,
-      "pct": 17.4,
+      "pct": 17.0,
       "color": "#f1e05a"
     },
     {
       "name": "TypeScript",
       "bytes": 186744,
-      "pct": 12.0,
+      "pct": 11.7,
       "color": "#3178c6"
     },
     {
       "name": "CSS",
       "bytes": 164621,
-      "pct": 10.6,
+      "pct": 10.3,
       "color": "#663399"
+    },
+    {
+      "name": "Python",
+      "bytes": 113203,
+      "pct": 7.1,
+      "color": "#3572A5"
     },
     {
       "name": "Java",
       "bytes": 99714,
-      "pct": 6.4,
+      "pct": 6.3,
       "color": "#b07219"
-    },
-    {
-      "name": "Python",
-      "bytes": 75109,
-      "pct": 4.8,
-      "color": "#3572A5"
     }
   ],
   "weekly_totals": [
@@ -109,7 +109,7 @@
     192,
     174,
     70,
-    41
+    43
   ],
   "month_labels": [
     {
@@ -634,7 +634,7 @@
       0,
       0,
       0,
-      41
+      43
     ]
   ],
   "updated_at": "2026-12-23"
