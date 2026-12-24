@@ -25,14 +25,14 @@
   <g>
     <circle cx="28" cy="69" r="3.5" fill="#8b96ff" class="pulse-dot" style="animation-delay: 0.00s"/>
     <text x="38" y="73" class="mono" font-size="9.5" font-weight="600" fill="#6e7a90" letter-spacing="0.6">CONTRIBUTIONS (1Y)</text>
-    <text x="24" y="101" class="sans" font-size="25" font-weight="700" fill="#edf0f6" letter-spacing="-0.6">1,173</text>
-    <text x="24" y="117" class="sans" font-size="11" fill="#9aa4b8">67 public · 1,101 private</text>
+    <text x="24" y="101" class="sans" font-size="25" font-weight="700" fill="#edf0f6" letter-spacing="-0.6">1,179</text>
+    <text x="24" y="117" class="sans" font-size="11" fill="#9aa4b8">73 public · 1,101 private</text>
   </g>
   <g>
     <circle cx="233" cy="69" r="3.5" fill="#38c8e0" class="pulse-dot" style="animation-delay: 0.45s"/>
     <text x="243" y="73" class="mono" font-size="9.5" font-weight="600" fill="#6e7a90" letter-spacing="0.6">LIFETIME COMMITS</text>
-    <text x="229" y="101" class="sans" font-size="25" font-weight="700" fill="#edf0f6" letter-spacing="-0.6">1,845</text>
-    <text x="229" y="117" class="sans" font-size="11" fill="#9aa4b8">396 public · 1,449 private</text>
+    <text x="229" y="101" class="sans" font-size="25" font-weight="700" fill="#edf0f6" letter-spacing="-0.6">1,851</text>
+    <text x="229" y="117" class="sans" font-size="11" fill="#9aa4b8">402 public · 1,449 private</text>
   </g>
   <g>
     <circle cx="28" cy="141" r="3.5" fill="#f5b96a" class="pulse-dot" style="animation-delay: 0.90s"/>

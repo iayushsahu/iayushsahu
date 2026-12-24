@@ -26,7 +26,7 @@
 
   <rect x="24" y="68" width="394" height="12" rx="6" fill="#eef2f7"/>
   <g clip-path="url(#barClip-light)">
-    <rect x="24.00" y="68" width="172.35" height="12" fill="#e34c26"/><rect x="196.35" y="68" width="67.05" height="12" fill="#f1e05a"/><rect x="263.40" y="68" width="48.12" height="12" fill="#3572A5"/><rect x="311.51" y="68" width="42.20" height="12" fill="#663399"/><rect x="353.71" y="68" width="41.81" height="12" fill="#3178c6"/><rect x="395.52" y="68" width="22.48" height="12" fill="#b07219"/>
+    <rect x="24.00" y="68" width="172.97" height="12" fill="#e34c26"/><rect x="196.97" y="68" width="67.77" height="12" fill="#f1e05a"/><rect x="264.73" y="68" width="49.25" height="12" fill="#3572A5"/><rect x="313.98" y="68" width="42.16" height="12" fill="#3178c6"/><rect x="356.14" y="68" width="39.40" height="12" fill="#663399"/><rect x="395.54" y="68" width="22.46" height="12" fill="#b07219"/>
     <rect x="24" y="68" width="120" height="12" fill="url(#sheen-light)" class="sheen"/>
   </g>
 
@@ -34,27 +34,27 @@
   <g>
     <circle cx="29" cy="102" r="4.5" fill="#e34c26"/>
     <text x="40" y="106" class="sans" font-size="12.5" font-weight="600" fill="#1f2328">HTML</text>
-    <text x="208" y="106" text-anchor="end" class="mono" font-size="11.5" fill="#57606a">43.7%</text>
+    <text x="208" y="106" text-anchor="end" class="mono" font-size="11.5" fill="#57606a">43.9%</text>
   </g>
   <g>
     <circle cx="233" cy="102" r="4.5" fill="#f1e05a"/>
     <text x="244" y="106" class="sans" font-size="12.5" font-weight="600" fill="#1f2328">JavaScript</text>
-    <text x="412" y="106" text-anchor="end" class="mono" font-size="11.5" fill="#57606a">17.0%</text>
+    <text x="412" y="106" text-anchor="end" class="mono" font-size="11.5" fill="#57606a">17.2%</text>
   </g>
   <g>
     <circle cx="29" cy="126" r="4.5" fill="#3572A5"/>
     <text x="40" y="130" class="sans" font-size="12.5" font-weight="600" fill="#1f2328">Python</text>
-    <text x="208" y="130" text-anchor="end" class="mono" font-size="11.5" fill="#57606a">12.2%</text>
+    <text x="208" y="130" text-anchor="end" class="mono" font-size="11.5" fill="#57606a">12.5%</text>
   </g>
   <g>
-    <circle cx="233" cy="126" r="4.5" fill="#663399"/>
-    <text x="244" y="130" class="sans" font-size="12.5" font-weight="600" fill="#1f2328">CSS</text>
+    <circle cx="233" cy="126" r="4.5" fill="#3178c6"/>
+    <text x="244" y="130" class="sans" font-size="12.5" font-weight="600" fill="#1f2328">TypeScript</text>
     <text x="412" y="130" text-anchor="end" class="mono" font-size="11.5" fill="#57606a">10.7%</text>
   </g>
   <g>
-    <circle cx="29" cy="150" r="4.5" fill="#3178c6"/>
-    <text x="40" y="154" class="sans" font-size="12.5" font-weight="600" fill="#1f2328">TypeScript</text>
-    <text x="208" y="154" text-anchor="end" class="mono" font-size="11.5" fill="#57606a">10.6%</text>
+    <circle cx="29" cy="150" r="4.5" fill="#663399"/>
+    <text x="40" y="154" class="sans" font-size="12.5" font-weight="600" fill="#1f2328">CSS</text>
+    <text x="208" y="154" text-anchor="end" class="mono" font-size="11.5" fill="#57606a">10.0%</text>
   </g>
   <g>
     <circle cx="233" cy="150" r="4.5" fill="#b07219"/>
@@ -64,5 +64,5 @@
 
   <text x="24" y="182" class="sans" font-size="11" fill="#57606a">Enterprise stack: Groovy, Apache Camel, SQL &amp; Amelia BPN</text>
   <line x1="24" y1="200" x2="418" y2="200" stroke="#e1e6ec" stroke-width="1"/>
-  <text x="24" y="219" class="mono" font-size="9.5" fill="#6e7781">2021: 17 · 2022: 170 · 2023: 48 · 2024: 34 · 2025: 726 · 2026: 896</text>
+  <text x="24" y="219" class="mono" font-size="9.5" fill="#6e7781">2021: 17 · 2022: 170 · 2023: 48 · 2024: 34 · 2025: 726 · 2026: 902</text>
 </svg>
