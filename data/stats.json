@@ -51,7 +51,7 @@
   "total_issues": 0,
   "active_days": 57,
   "longest_streak": 9,
-  "current_streak": 2,
+  "current_streak": 0,
   "peak_day": {
     "date": "2026-12-04",
     "count": 192
@@ -674,8 +674,9 @@
       0,
       51,
       44,
+      0,
       0
     ]
   ],
-  "updated_at": "2026-12-25"
+  "updated_at": "2026-12-26"
 }
