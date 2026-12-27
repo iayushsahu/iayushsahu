@@ -49,8 +49,8 @@
   },
   "total_prs": 0,
   "total_issues": 0,
-  "active_days": 57,
-  "longest_streak": 9,
+  "active_days": 51,
+  "longest_streak": 4,
   "current_streak": 0,
   "peak_day": {
     "date": "2026-12-04",
@@ -95,7 +95,6 @@
     }
   ],
   "weekly_totals": [
-    215,
     62,
     16,
     9,
@@ -147,68 +146,60 @@
     192,
     174,
     70,
-    95
+    95,
+    0
   ],
   "month_labels": [
     {
-      "week": 2,
+      "week": 1,
       "label": "Jan"
     },
     {
-      "week": 6,
+      "week": 5,
       "label": "Feb"
     },
     {
-      "week": 10,
+      "week": 9,
       "label": "Mar"
     },
     {
-      "week": 15,
+      "week": 14,
       "label": "Apr"
     },
     {
-      "week": 19,
+      "week": 18,
       "label": "May"
     },
     {
-      "week": 24,
+      "week": 23,
       "label": "Jun"
     },
     {
-      "week": 28,
+      "week": 27,
       "label": "Jul"
     },
     {
-      "week": 32,
+      "week": 31,
       "label": "Aug"
     },
     {
-      "week": 37,
+      "week": 36,
       "label": "Sep"
     },
     {
-      "week": 41,
+      "week": 40,
       "label": "Oct"
     },
     {
-      "week": 45,
+      "week": 44,
       "label": "Nov"
     },
     {
-      "week": 50,
+      "week": 49,
       "label": "Dec"
     }
   ],
   "weeks": [
-    [
-      22,
-      0,
-      16,
-      3,
-      50,
-      4,
-      120
-    ],
     [
       20,
       26,
@@ -676,7 +667,10 @@
       44,
       0,
       0
+    ],
+    [
+      0
     ]
   ],
-  "updated_at": "2026-12-26"
+  "updated_at": "2026-12-27"
 }
